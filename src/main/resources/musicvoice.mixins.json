@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.alpha.musicvoice.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "KeyboardMixin",
+    "MicThreadMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,40 @@
+﻿{
+  "schemaVersion": 1,
+  "id": "musicvoice",
+  "version": "${version}",
+  "name": "Music Voice",
+  "description": "F6 — окно со ссылкой на трек, звук уходит в микрофон голосового чата. F5 — стоп.",
+  "authors": [
+    "Alpha"
+  ],
+  "contact": {
+    "homepage": "https://github.com/AndReverse/Musicvoice",
+    "sources": "https://github.com/AndReverse/Musicvoice",
+    "issues": "https://github.com/AndReverse/Musicvoice/issues"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.alpha.musicvoice.client.MusicVoiceClient"
+    ],
+    "voicechat": [
+      "com.alpha.musicvoice.VoicechatImpl"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "musicvoice.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "recommends": {
+    "voicechat": "*"
+  }
+}

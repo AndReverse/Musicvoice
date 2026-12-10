@@ -1,0 +1,61 @@
+plugins {
+    id 'fabric-loom' version '1.9.2'
+}
+
+version = '3.1.0'
+group = 'com.alpha'
+
+base {
+    archivesName = 'musicvoice'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+}
+
+configurations {
+    embedded
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:1.21.1"
+    mappings "net.fabricmc:yarn:1.21.1+build.3:v2"
+    modImplementation "net.fabricmc:fabric-loader:0.16.10"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.116.18+1.21.1"
+    compileOnly files('libs/voicechat-fabric-1.21.1-2.6.26.jar')
+    compileOnly 'de.sfuhrm:jaad:0.8.7'
+    embedded 'de.sfuhrm:jaad:0.8.7'
+}
+
+jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from(configurations.embedded.collect { zipTree(it) }) {
+        exclude 'META-INF/MANIFEST.MF'
+        exclude 'META-INF/*.SF'
+        exclude 'META-INF/*.RSA'
+        exclude 'module-info.class'
+    }
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+
+loom {
+    mixin {
+        defaultRefmapName = "musicvoice.refmap.json"
+    }
+}
+
+
