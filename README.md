@@ -1,13 +1,10 @@
 # Music Voice
 
-Мод для Minecraft 1.21.1 на Fabric. Кидаешь ссылку в окно — трек играет у всех через голосовой чат.
+Mod for minecraft 1.21.1
+`F6` open window with link `F5` stop music. When music playing, your microphone is mute
+Need fabric api, simple voice chat on server and client
+#?Build 
 
-`F6` открывает окно со ссылкой, `F5` останавливает. Пока играет музыка, твой настоящий микрофон глушится.
+[gradlew build] need JDK 21. info [libs/voicechat-...jar`, compileOnly, JAAD 0.8.7]
 
-Нужен Fabric API, Simple Voice Chat под 1.21.1 и Java 21.
-
-Прямые ссылки на mp3/wav/m4a качает и декодирует сам. Всё остальное — ютуб, вк, саундклауд — через yt-dlp. Если yt-dlp или ffmpeg в системе нет, они скачаются в `config/musicvoice/bin` при первом запуске.
-
-Сборка: `gradlew build`, нужен JDK 21. `libs/voicechat-...jar` подключён как compileOnly, в готовый jar не попадает. Внутри лежит JAAD 0.8.7 — декодер AAC, public domain.
-
-Лицензия MIT.
+License MIT.
